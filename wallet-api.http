@@ -1,0 +1,92 @@
+### Wallet API HTTP Client
+### Base URL
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Variables 
+@walletId = 1
+@email = user@example.com
+
+###
+### 1. Create Wallet
+POST {{baseUrl}}/wallets
+Content-Type: {{contentType}}
+
+{
+  "email": "user@example.com",
+  "phoneNo": "+1234567890"
+}
+
+###
+### 2. Get Wallet by Email
+GET {{baseUrl}}/wallets/{{email}}
+
+###
+### 3. Link Bank Account to Wallet
+POST {{baseUrl}}/wallets/{{walletId}}/banks
+Content-Type: {{contentType}}
+
+{
+  "accountNo": "1234567890",
+  "accouneName": "John Doe",
+  "bankName": "First Bank"
+}
+
+###
+### 4. Get All Bank Accounts for a Wallet
+GET {{baseUrl}}/wallets/{{walletId}}/banks
+
+###
+### 5. Fund Wallet
+POST {{baseUrl}}/wallets/{{walletId}}/fund
+Content-Type: {{contentType}}
+
+{
+  "accountNo": "1234567890",
+  "paymentGateway": "PAYSTACK",
+  "amount": 1000.00
+}
+
+###
+### 6. Get Transactions for a Wallet
+POST {{baseUrl}}/wallets/{{walletId}}/transactions
+
+###
+### Example: Complete Flow
+### Step 1: Create a wallet
+POST {{baseUrl}}/wallets
+Content-Type: {{contentType}}
+
+{
+  "email": "test@example.com",
+  "phoneNo": "+1234567890"
+}
+
+### Step 2: Get the wallet (use the email from step 1)
+GET {{baseUrl}}/wallets/test@example.com
+
+### Step 3: Link a bank account (use the id from step 2 response)
+POST {{baseUrl}}/wallets/1/banks
+Content-Type: {{contentType}}
+
+{
+  "accountNo": "9876543210",
+  "accouneName": "Jane Smith",
+  "bankName": "Access Bank"
+}
+
+### Step 4: Fund the wallet (use the wallet id and account number from step 3)
+POST {{baseUrl}}/wallets/1/fund
+Content-Type: {{contentType}}
+
+{
+  "accountNo": "9876543210",
+  "paymentGateway": "FLUTTERWAVE",
+  "amount": 5000.00
+}
+
+### Step 5: Get all transactions
+POST {{baseUrl}}/wallets/1/transactions
+
+### Step 6: Get all bank accounts
+GET {{baseUrl}}/wallets/1/banks
