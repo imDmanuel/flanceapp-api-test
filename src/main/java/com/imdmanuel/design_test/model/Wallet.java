@@ -44,8 +44,4 @@ public class Wallet {
 
     @OneToMany(mappedBy = "wallet", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Transaction> transactions;
-
-    // @CreationTimestamp
-    // @Column(nullable = false, updatable = false)
-    // private LocalDateTime createdAt;
 }

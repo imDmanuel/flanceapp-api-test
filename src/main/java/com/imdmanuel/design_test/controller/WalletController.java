@@ -57,7 +57,7 @@ public class WalletController {
         return ResponseEntity.ok(walletService.fundWallet(walletId, fundWalletRequest));
     }
 
-    @PostMapping("/{walletId}/transactions")
+    @GetMapping("/{walletId}/transactions")
     public ResponseEntity<List<Transaction>> getTransactions(@PathVariable Long walletId) {
         return ResponseEntity.ok(walletService.getTransactions(walletId));
     }

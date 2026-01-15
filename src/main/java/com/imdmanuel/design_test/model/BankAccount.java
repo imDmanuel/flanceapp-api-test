@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "bank_accounts", uniqueConstraints = {
-        @UniqueConstraint(columnNames = { "accountNumber", "bankName" })
+        @UniqueConstraint(columnNames = { "accountNo", "bankName" })
 })
 @Data
 @NoArgsConstructor

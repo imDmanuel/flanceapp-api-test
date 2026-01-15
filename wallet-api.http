@@ -49,7 +49,7 @@ Content-Type: {{contentType}}
 
 ###
 ### 6. Get Transactions for a Wallet
-POST {{baseUrl}}/wallets/{{walletId}}/transactions
+GET {{baseUrl}}/wallets/{{walletId}}/transactions
 
 ###
 ### Example: Complete Flow
@@ -86,7 +86,7 @@ Content-Type: {{contentType}}
 }
 
 ### Step 5: Get all transactions
-POST {{baseUrl}}/wallets/1/transactions
+GET {{baseUrl}}/wallets/1/transactions
 
 ### Step 6: Get all bank accounts
 GET {{baseUrl}}/wallets/1/banks
